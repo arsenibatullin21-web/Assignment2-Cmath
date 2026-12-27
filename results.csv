@@ -1,0 +1,27 @@
+set,problem,method,solution,count,count_type,final_step,residual_inf,error_inf,status
+A,P1,Cramer,"[1, 2, -1]",0,row_swaps,-,0,-,solved
+A,P1,Gaussian pivoting,"[1, 2, -1]",0,row_swaps,-,0,-,solved
+A,P1,Gauss-Jordan,"[1, 2, -1]",0,row_swaps,-,0,-,solved
+A,P1,Jacobi,"[0.999999999887, 2.00000000008, -1.00000000011]",17,iterations,5.36116706584e-10,1.43256162488e-09,-,converged
+A,P1,Gauss-Seidel,"[0.999999999904, 2, -0.999999999981]",8,iterations,7.80036701897e-10,9.17220077667e-10,-,converged
+A,P1,SOR,"[1.00000000002, 1.99999999989, -0.999999999856]",15,iterations,9.59284429669e-10,1.58213886436e-09,-,converged
+A,P1,SOR extra omega=1.6,"[0.999999999909, 2.00000000012, -1.00000000018]",46,iterations,5.71516278747e-10,2.14318696123e-09,-,converged
+A,P2,Cramer,"[1, -1, 2, 0]",0,row_swaps,-,0,-,solved
+A,P2,Gaussian pivoting,"[1, -1, 2, 7.66451919409e-17]",3,row_swaps,-,3.5527136788e-15,-,solved
+A,P2,Gauss-Jordan,"[1, -1, 2, 2.29935575823e-16]",3,row_swaps,-,7.1054273576e-15,-,solved
+A,P2,Jacobi,"[-582466136242, -3.14938550063e+12, 1.35849397599e+12, -523111361547]",16,iterations,3.19606909884e+12,6.38264559287e+13,-,diverged
+A,P2,Gauss-Seidel,"[-83671675256, -709939488331, 323333843876, 3.53614124588e+12]",6,iterations,3.5746982015e+12,7.149396403e+13,-,diverged
+A,P2,SOR,"[-1.5488587384e+12, -1.54663190464e+13, 7.63396189764e+12, 9.36934481458e+13]",6,iterations,9.42852247135e+13,1.89338667242e+15,-,diverged
+A,P3,Cramer,"[0.999999999998, 1.00000000001, 0.999999999999, 0.999999999997]",0,row_swaps,-,2.31370478332e-13,6.59827747995e-12,solved
+A,P3,Gaussian pivoting,"[1, 1, 1, 1]",1,row_swaps,-,0,1.51656465164e-13,solved
+A,P3,Gauss-Jordan,"[1, 1, 1, 1]",1,row_swaps,-,0,1.90736315631e-13,solved
+A,P3,Jacobi,"[473028484163, 946687012296, 1.20905105996e+12, 1.3801686204e+12]",29,iterations,1.91468445242e+12,1.6944311654e+12,1.3801686204e+12,diverged
+A,P3,Gauss-Seidel,"[1.00193857689, 0.979173117669, 1.04885112817, 0.96877214285]",1000,iterations,4.74417632796e-05,5.79505538401e-06,0.0488511281691,max_iter
+A,P3,SOR,"[1.00197618476, 0.979084413849, 1.04863016568, 0.969095853908]",1000,iterations,7.1282407526e-05,7.05746960428e-06,0.0486301656764,max_iter
+A,P4,Cramer,"[1, 1, 1]",0,row_swaps,-,0,6.66133814775e-16,solved
+A,P4,Gaussian pivoting,"[1, 1, 1]",2,row_swaps,-,4.4408920985e-16,0,solved
+A,P4,Gauss-Jordan,"[1, 1, 1]",2,row_swaps,-,8.881784197e-16,4.4408920985e-16,solved
+A,P4,Jacobi,"[2e+14, 2, 1.66666666667]",1,iterations,2e+14,2e+14,2e+14,diverged
+A,P4,Gauss-Seidel,"[2e+14, -1e+14, -3.33333333333e+13]",1,iterations,2e+14,1.33333333333e+14,2e+14,diverged
+A,P4,SOR,"[2.4e+14, -1.44e+14, -3.84e+13]",1,iterations,2.4e+14,1.824e+14,2.4e+14,diverged
+A,P4,Gaussian no pivoting,"[0.999200722163, 1, 1]",0,row_swaps,-,0.000799277837379,0.000799277837376,solved
