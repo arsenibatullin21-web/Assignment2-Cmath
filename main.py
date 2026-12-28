@@ -8,12 +8,113 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 SETS = {
- 'A': ([[10,-1,2],[-1,11,-1],[2,-1,10]],[6,22,-10],1.6, [[2,4,16,-5],[15,-2,3,4],[-3,2,6,20],[3,-18,5,-4]],[30,23,7,31],0, [[0,1,1],[1,2,1],[1,1,3]],[2,4,5],14),
- 'B': ([[8,2,-1],[1,9,3],[-2,1,7]],[13,-4,2],1.5, [[4,2,-3,16],[3,-5,19,2],[14,3,-4,2],[-2,17,4,5]],[27,-11,34,-3],1, [[0,2,1],[1,1,1],[2,1,3]],[3,3,6],15),
- 'C': ([[12,3,-2],[2,10,1],[-1,4,9]],[-13,10,23],0.8, [[2,-15,4,3],[3,-2,5,14],[18,4,-3,5],[-4,3,17,2]],[-17,-25,-9,16],2, [[0,1,-1],[2,1,1],[1,3,1]],[0,4,5],16),
- 'D': ([[9,-2,3],[2,8,-1],[1,-3,11]],[32,-3,17],1.6, [[3,-4,15,-2],[-5,2,4,17],[4,19,-2,6],[16,-3,5,2]],[-13,26,40,-20],3, [[0,-1,2],[1,2,1],[3,1,2]],[1,4,6],15),
- 'E': ([[7,1,-2],[-1,6,2],[3,-1,10]],[1,-9,25],0.7, [[4,-3,2,15],[17,2,-6,3],[3,14,4,-2],[-2,5,18,6]],[29,31,9,-3],4, [[0,3,1],[1,1,2],[2,1,1]],[4,4,4],14),
- 'F': ([[11,-3,2],[1,9,-4],[2,1,8]],[-23,3,5],1.5, [[5,20,-3,4],[2,3,-16,5],[-3,4,2,18],[13,-4,2,3]],[-33,-18,-12,36],5, [[0,1,2],[2,1,1],[1,2,3]],[3,4,6],13)
+ 'A': (
+     [[10,-1,2],
+      [-1,11,-1],
+      [2,-1,10]],
+    [6,22,-10],
+      1.6,
+     [[2,4,16,-5],
+      [15,-2,3,4],
+      [-3,2,6,20],
+      [3,-18,5,-4]],
+     [30,23,7,31],
+     0,
+     [[0,1,1],
+      [1,2,1],
+      [1,1,3]],
+     [2,4,5],
+     14
+ ),
+ 'B': (
+     [[8,2,-1],
+      [1,9,3],
+      [-2,1,7]],
+     [13,-4,2],
+     1.5,
+     [[4,2,-3,16],
+      [3,-5,19,2],
+      [14,3,-4,2],
+      [-2,17,4,5]],
+     [27,-11,34,-3],
+     1,
+     [[0,2,1],
+      [1,1,1],
+      [2,1,3]],
+     [3,3,6],
+     15),
+ 'C': (
+     [[12,3,-2],
+      [2,10,1],
+      [-1,4,9]],
+     [-13,10,23],
+     0.8,
+     [[2,-15,4,3],
+      [3,-2,5,14],
+      [18,4,-3,5],
+      [-4,3,17,2]],
+     [-17,-25,-9,16],
+     2,
+     [[0,1,-1],
+      [2,1,1],
+      [1,3,1]],
+     [0,4,5],
+     16
+ ),
+ 'D': (
+     [[9,-2,3],
+      [2,8,-1],
+      [1,-3,11]],
+     [32,-3,17],
+     1.6,
+     [[3,-4,15,-2],
+      [-5,2,4,17],
+      [4,19,-2,6],
+      [16,-3,5,2]],
+     [-13,26,40,-20],
+     3,
+     [[0,-1,2],
+      [1,2,1],
+      [3,1,2]],
+     [1,4,6],
+     15
+ ),
+ 'E': (
+     [[7,1,-2],
+      [-1,6,2],
+      [3,-1,10]],
+    [1,-9,25],
+     0.7,
+     [[4,-3,2,15],
+      [17,2,-6,3],
+      [3,14,4,-2],
+      [-2,5,18,6]],
+     [29,31,9,-3],
+     4,
+     [[0,3,1],
+      [1,1,2],
+      [2,1,1]],
+     [4,4,4],
+     14
+ ),
+ 'F': (
+     [[11,-3,2],
+      [1,9,-4],
+      [2,1,8]],
+     [-23,3,5],
+     1.5,
+     [[5,20,-3,4],
+      [2,3,-16,5],
+      [-3,4,2,18],
+      [13,-4,2,3]],
+     [-33,-18,-12,36],
+     5,
+     [[0,1,2],
+      [2,1,1],
+      [1,2,3]],
+     [3,4,6],
+     13
+ )
 }
 
 def determinant(a):
@@ -30,21 +131,22 @@ def cramer(A, b):
     x = []
     for j in range(len(b)):
         M = [row[:] for row in a]
-        for i in range(len(b)): M[i][j] = b[i]
+        for i in range(len(b)):
+            M[i][j] = b[i]
         x.append(determinant(M)/d)
     return np.array(x), 0, 'solved'
 
 def elimination(A, b, jordan=False, pivot=True):
     M = np.column_stack((A,b)).astype(float); n=len(b); swaps=0
     for k in range(n):
-        p = k + int(np.argmax(np.abs(M[k:,k]))) if pivot else k
+        p = k + int(np.argmax(np.abs(M[k:,k]))) if pivot else k #p = pivot index in a column
         if M[p,k] == 0:
             return None, swaps, 'singular' if pivot else 'failed'
         if p != k:
             M[[k,p]] = M[[p,k]]; swaps += 1
         if jordan:
             M[k] /= M[k,k]
-            for i in range(n):
+            for i in range(n): #i = row
                 if i != k: M[i] -= M[i,k]*M[k]
         else:
             for i in range(k+1,n):
@@ -55,9 +157,12 @@ def elimination(A, b, jordan=False, pivot=True):
         x[i]=(M[i,-1]-np.dot(M[i,i+1:n],x[i+1:n]))/M[i,i]
     return x, swaps, 'solved'
 
-def iterate(A,b,method,omega=1.2,tol=1e-9,max_iter=1000,reference=None):
+def iterate(A, b, method, omega=1.2, tol=1e-9, max_iter=1000, reference=None):
     n=len(b); x=np.zeros(n); history=[]
-    if np.any(np.diag(A)==0): return x,0,'failed',history
+
+    if np.any(np.diag(A)==0):
+        return x,0,'failed',history
+
     for k in range(1,max_iter+1):
         old=x.copy()
         with np.errstate(over='ignore', invalid='ignore'):
@@ -66,13 +171,19 @@ def iterate(A,b,method,omega=1.2,tol=1e-9,max_iter=1000,reference=None):
                 total=sum(A[i,j]*values[j] for j in range(n) if j!=i)
                 candidate=(b[i]-total)/A[i,i]
                 x[i]=(1-omega)*old[i]+omega*candidate if method=='SOR' else candidate
+
             step=np.linalg.norm(x-old,np.inf)
             residual=np.linalg.norm(b-A@x,np.inf)
             error=np.linalg.norm(x-reference,np.inf) if reference is not None else None
         history.append((k,step,residual,error))
-        if not np.all(np.isfinite(x)) or np.linalg.norm(x,np.inf)>1e12: return x,k,'diverged',history
-        if step<tol: return x,k,'converged',history
+
+        if not np.all(np.isfinite(x)) or np.linalg.norm(x,np.inf)>1e12:
+            return x,k,'diverged',history
+        if step<tol:
+            return x,k,'converged',history
+
     return x,max_iter,'max_iter',history
+
 
 def main():
     letter=(sys.argv[1] if len(sys.argv)>1 else 'A').upper()
